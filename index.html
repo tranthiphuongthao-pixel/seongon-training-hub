@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Training Hub — SEONGON</title>
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+            background: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* ─── HEADER ─────────────────────────────────── */
+        header {
+            background: #1b3f6e;
+            color: #fff;
+            padding: 16px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .logo-icon { font-size: 22px; }
+        .btn-role-switch {
+            background: rgba(255,255,255,0.15);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.3);
+            padding: 7px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: background 0.2s;
+            white-space: nowrap;
+        }
+        .btn-role-switch:hover { background: rgba(255,255,255,0.25); }
+
+        .header-progress {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            opacity: 0.9;
+        }
+        .header-progress-text { white-space: nowrap; }
+        .header-progress-bar {
+            flex: 1;
+            height: 4px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 2px;
+            overflow: hidden;
+            min-width: 80px;
+            max-width: 200px;
+        }
+        .header-progress-fill {
+            height: 100%;
+            background: #5ba5f5;
+            transition: width 0.4s ease;
+        }
+        .header-role-tag {
+            background: rgba(255,255,255,0.2);
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* ─── FILTER BAR ─────────────────────────────── */
+        .filter-bar {
+            background: #fff;
+            padding: 14px 24px;
+            position: sticky;
+            z-index: 50;
+            border-bottom: 1px solid #e0e6ed;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+        .filter-inner { max-width: 1200px; margin: 0 auto; }
+        .search-box {
+            width: 100%;
+            padding: 9px 14px 9px 36px;
+            border: 1.5px solid #d0d8e0;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 10px;
+            transition: border 0.2s, box-shadow 0.2s;
+            background: #f9fafb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E") no-repeat 12px center;
+        }
+        .search-box:focus {
+            outline: none;
+            border-color: #2d7dd2;
+            background-color: #fff;
+            box-shadow: 0 0 0 3px rgba(45,125,210,0.1);
+        }
+        .pills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .pill {
+            background: #fff;
+            border: 1.5px solid #d0d8e0;
+            padding: 5px 13px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            color: #555;
+            transition: all 0.15s;
+            line-height: 1.4;
+        }
+        .pill:hover { border-color: #2d7dd2; color: #2d7dd2; }
+        .pill.active { background: #2d7dd2; color: #fff; border-color: #2d7dd2; }
+        .pill.all { font-weight: 600; }
+
+        /* ─── MAIN ───────────────────────────────────── */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 28px 24px 48px;
+        }
+
+        /* ─── GROUP ──────────────────────────────────── */
+        .group { margin-bottom: 44px; }
+        .group-header { margin-bottom: 16px; }
+        .group-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: #1b3f6e;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .group-count {
+            font-size: 12px;
+            font-weight: 500;
+            background: #e8effa;
+            color: #2d7dd2;
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+        .group-progress-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+            color: #888;
+        }
+        .progress-bar {
+            flex: 1;
+            height: 5px;
+            background: #e0e6ed;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: #2d7dd2;
+            transition: width 0.35s ease;
+        }
+        .progress-done { color: #059669; font-weight: 600; }
+
+        /* ─── CARDS GRID ─────────────────────────────── */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+        @media (max-width: 1024px) { .cards-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 600px)  { .cards-grid { grid-template-columns: 1fr; } }
+
+        /* ─── CARD ───────────────────────────────────── */
+        .card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 18px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.06), 0 2px 8px rgba(0,0,0,0.04);
+            transition: box-shadow 0.2s, transform 0.2s, opacity 0.3s;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.1); transform: translateY(-2px); }
+        .card.completed { opacity: 0.55; background: #f8fafc; }
+
+        .card-check-badge {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #2d7dd2;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            opacity: 0;
+            transform: scale(0.7);
+            transition: opacity 0.2s, transform 0.2s;
+        }
+        .card.completed .card-check-badge { opacity: 1; transform: scale(1); }
+
+        .card-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1b3f6e;
+            margin-bottom: 6px;
+            line-height: 1.45;
+            padding-right: 28px;
+        }
+        .card-description {
+            font-size: 12.5px;
+            color: #777;
+            margin-bottom: 12px;
+            flex-grow: 1;
+            line-height: 1.5;
+        }
+        .card-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 9px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .badge-target {
+            background: #f3f4f6;
+            color: #6b7280;
+            border: 1px solid #e5e7eb;
+        }
+        .badge-target.btv  { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
+        .badge-target.ctv  { background: #f0fdf4; color: #166534; border-color: #bbf7d0; }
+        .badge-target.both { background: #faf5ff; color: #6b21a8; border-color: #e9d5ff; }
+
+        .card-actions { display: flex; gap: 8px; }
+        .btn {
+            flex: 1;
+            padding: 9px 12px;
+            border: none;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s;
+            text-align: center;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+        .btn-view { background: #2d7dd2; color: #fff; }
+        .btn-view:hover { background: #1e5fa0; }
+        .btn-view.disabled {
+            background: #e5e7eb;
+            color: #9ca3af;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+        .btn-done { background: #f3f4f6; color: #555; border: 1.5px solid #d1d5db; }
+        .btn-done:hover { background: #e5e7eb; }
+        .btn-done.active { background: #dcfce7; color: #059669; border-color: #86efac; }
+        .btn-done.active:hover { background: #bbf7d0; }
+
+        /* ─── MODAL ──────────────────────────────────── */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(3px);
+        }
+        .modal {
+            background: #fff;
+            border-radius: 16px;
+            padding: 40px 36px;
+            width: 90%;
+            max-width: 380px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            animation: modalIn 0.25s ease;
+        }
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.92) translateY(8px); }
+            to   { opacity: 1; transform: scale(1)    translateY(0); }
+        }
+        .modal-logo { font-size: 36px; margin-bottom: 12px; }
+        .modal-title { font-size: 22px; font-weight: 700; color: #1b3f6e; margin-bottom: 6px; }
+        .modal-sub { font-size: 14px; color: #888; margin-bottom: 28px; }
+        .modal-buttons { display: flex; flex-direction: column; gap: 12px; }
+        .modal-btn {
+            padding: 15px 20px;
+            border: none;
+            border-radius: 9px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .modal-btn-btv { background: #1b3f6e; color: #fff; }
+        .modal-btn-btv:hover { background: #142f52; }
+        .modal-btn-ctv { background: #f3f4f6; color: #1b3f6e; border: 2px solid #d1d5db; }
+        .modal-btn-ctv:hover { background: #e5e7eb; border-color: #1b3f6e; }
+        .modal-btn-icon { font-size: 20px; }
+        .modal-btn-content { text-align: left; }
+        .modal-btn-content small { display: block; font-size: 11px; font-weight: 400; opacity: 0.7; }
+
+        /* ─── FOOTER ─────────────────────────────────── */
+        .footer {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px;
+            text-align: center;
+            border-top: 1px solid #e5e7eb;
+        }
+        .btn-reset {
+            background: transparent;
+            color: #ef4444;
+            border: 1.5px solid #fca5a5;
+            padding: 10px 22px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.18s;
+        }
+        .btn-reset:hover { background: #fef2f2; border-color: #ef4444; }
+
+        /* ─── EMPTY STATE ────────────────────────────── */
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            color: #999;
+        }
+        .empty-state-icon { font-size: 48px; margin-bottom: 16px; }
+        .empty-state-title { font-size: 17px; font-weight: 600; margin-bottom: 6px; color: #666; }
+
+        /* ─── RESPONSIVE HEADER ──────────────────────── */
+        @media (max-width: 600px) {
+            .header-progress-bar { display: none; }
+            .logo { font-size: 17px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Role Modal -->
+<div id="roleModal" class="modal-overlay">
+    <div class="modal">
+        <div class="modal-logo">📚</div>
+        <div class="modal-title">Training Hub</div>
+        <div class="modal-sub">Bạn đang đăng nhập với tư cách nào?</div>
+        <div class="modal-buttons">
+            <button class="modal-btn modal-btn-btv" onclick="selectRole('BTV')">
+                <span class="modal-btn-icon">🖊️</span>
+                <div class="modal-btn-content">
+                    Biên tập viên (BTV)
+                    <small>Quản lý dự án, duyệt bài, training CTV</small>
+                </div>
+            </button>
+            <button class="modal-btn modal-btn-ctv" onclick="selectRole('CTV')">
+                <span class="modal-btn-icon">✍️</span>
+                <div class="modal-btn-content">
+                    Cộng tác viên (CTV)
+                    <small>Viết bài, lên dàn ý, content SEO</small>
+                </div>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Header -->
+<header id="mainHeader">
+    <div class="header-inner">
+        <div class="header-top">
+            <div class="logo">
+                <span class="logo-icon">📚</span>
+                Training Hub
+            </div>
+            <button class="btn-role-switch" onclick="changeRole()">Đổi vai trò</button>
+        </div>
+        <div class="header-progress" id="headerProgress">
+            <span class="header-role-tag" id="roleTag">BTV</span>
+            <span class="header-progress-text" id="progressText">Đã hoàn thành 0/0 tài liệu (0%)</span>
+            <div class="header-progress-bar">
+                <div class="header-progress-fill" id="headerProgressFill" style="width:0%"></div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Filter Bar -->
+<div class="filter-bar" id="filterBar">
+    <div class="filter-inner">
+        <input type="text" class="search-box" id="searchInput" placeholder="Tìm tài liệu theo tên hoặc mô tả...">
+        <div class="pills-container" id="pillsContainer"></div>
+    </div>
+</div>
+
+<!-- Main Content -->
+<main id="mainContent">
+    <div class="empty-state">
+        <div class="empty-state-icon">⏳</div>
+        <div class="empty-state-title">Đang tải...</div>
+    </div>
+</main>
+
+<!-- Footer -->
+<div class="footer">
+    <button class="btn-reset" onclick="resetProgress()">🔄 Đặt lại toàn bộ tiến độ</button>
+</div>
+
+<script>
+// ─── DATA ─────────────────────────────────────────────────────────────────────
+const documentsData = [
+    {stt:1,  ten:"Tổng quan về Content SEO",                              nhom:"Content SEO cơ bản",        mota:"Content SEO là gì? 6 dạng content SEO xu hướng nhất và cách triển khai content chuẩn SEO",   link:"https://seongon.com/blog/content/content-seo-la-gi.html",                                                          doituong:"CTV"},
+    {stt:2,  ten:"Mô hình AIDA, 5W1H",                                    nhom:"Content SEO cơ bản",        mota:"Hiểu về các mô hình phân tích và lên ý tưởng nội dung",                                       link:"https://seongon.com/blog/seo/aida-la-gi.html",                                                                     doituong:"CTV"},
+    {stt:3,  ten:"Search Intent - cơ bản",                                nhom:"Content SEO cơ bản",        mota:"Search Intent là gì? Ứng dụng Search Intent trong SEO",                                       link:"https://docs.google.com/document/d/1etzOMleBPxnKAd2ejgX1d8UKrjALHBn4CCZq-mAlTo0/edit",                          doituong:"CTV"},
+    {stt:4,  ten:"Search Intent - nâng cao",                              nhom:"Content SEO cơ bản",        mota:"Cách xác định & tối ưu Search Intent chi tiết",                                               link:"https://docs.google.com/document/d/1sXxeP4PumrtFk-SLdYPYsMqZ9GTTV3V1LuQLpeqhIJs/edit",                          doituong:"CTV"},
+    {stt:5,  ten:"Checklist bài viết SEONGON",                            nhom:"Viết bài cơ bản",           mota:"Checklist bài viết Blog theo tiêu chuẩn SEONGON [Update 2025]",                                link:"https://docs.google.com/spreadsheets/d/16vswxzOTYTfaXy4n2pyxxvlBTiJcTBYRxRdE6inlREU/edit",                       doituong:"CTV"},
+    {stt:7,  ten:"Cách viết bài Blog cơ bản",                            nhom:"Viết bài cơ bản",           mota:"Hướng dẫn chi tiết cách viết bài blog từ A-Z",                                                link:"https://docs.google.com/presentation/d/1jzodQroqkOntlnO2dBW1XtKGR4Pe5QzwHxjFed2K3Xs/edit",                      doituong:"CTV"},
+    {stt:8,  ten:"Các công thức viết bài cơ bản",                        nhom:"Viết bài cơ bản",           mota:"Tổng hợp các công thức và cấu trúc viết bài hiệu quả",                                        link:"https://www.canva.com/design/DAGnSqx4TTc/WcgxwbwA7-zsqKvUAK0z7A/edit",                                           doituong:"CTV"},
+    {stt:9,  ten:"Cách tìm nguồn thông tin uy tín",                      nhom:"Viết bài cơ bản",           mota:"Kỹ năng tìm và đánh giá nguồn thông tin đáng tin cậy",                                        link:"https://docs.google.com/document/d/15uX9l3_5VOhuu2AscaiJv_DIQHuly4_mjpEpkxXAzQk/edit",                          doituong:"CTV"},
+    {stt:10, ten:"Cách viết bài Danh mục",                               nhom:"Viết bài cơ bản",           mota:"Template và hướng dẫn viết bài danh mục sản phẩm",                                            link:"https://www.canva.com/design/DAFTR36Ga84/UbzCG4BPUblMzgP1NeqQvw/view",                                           doituong:"CTV"},
+    {stt:11, ten:"Cách viết bài Sản phẩm cơ bản",                        nhom:"Viết bài cơ bản",           mota:"Hướng dẫn viết bài sản phẩm chuẩn SEO",                                                       link:"https://docs.google.com/document/d/1zoNTXHb7spXWyhKLPpiNKSVPC9f4tEcNFzjuepmK1oY/edit",                          doituong:"CTV"},
+    {stt:12, ten:"Cách viết bài Báo + Checklist",                        nhom:"Viết bài cơ bản",           mota:"Hướng dẫn viết bài báo và checklist kiểm tra chất lượng",                                     link:"https://docs.google.com/presentation/d/1_eJLxKHDpl1hs4vFbvWlF_YDoeRi7hgj/edit",                                  doituong:"CTV"},
+    {stt:13, ten:"Cách viết bài GuestPost",                              nhom:"Viết bài cơ bản",           mota:"Hướng dẫn viết bài guest post đúng chuẩn và hiệu quả",                                        link:"https://www.canva.com/design/DAFdEaFy7W0/P2BM7k8dvJe4ybOpMj8eQg/edit",                                           doituong:"CTV"},
+    {stt:14, ten:"Hình ảnh & Checklist hình ảnh",                        nhom:"Thiết kế ảnh",              mota:"Checklist và tiêu chuẩn hình ảnh trong bài viết Content SEO",                                  link:"https://www.canva.com/design/DAGJD9x-j5A/_AcCWmKcDp_yfycziWgJGg/edit",                                           doituong:"CTV"},
+    {stt:15, ten:"Viết Content bằng AI",                                  nhom:"AI",                        mota:"Cách sử dụng Notebook LM và các AI tools cho Content SEO",                                    link:"https://docs.google.com/document/d/1V-moq6vkHsm_pWrRlu2P-yHf6No5btIDI6QMyV10ios/edit",                          doituong:"CTV"},
+    {stt:16, ten:"Ứng dụng AI trong dịch thuật",                         nhom:"AI",                        mota:"Hướng dẫn sử dụng AI để dịch thuật hiệu quả",                                                link:"",                                                                                                                 doituong:"Cả hai"},
+    {stt:17, ten:"Ứng dụng AI để tạo ảnh",                               nhom:"AI",                        mota:"Hướng dẫn sử dụng AI để tạo hình ảnh cho bài viết",                                           link:"",                                                                                                                 doituong:"Cả hai"},
+    {stt:18, ten:"Viết bài ngắn gọn - logic - dễ đọc",                   nhom:"Viết bài nâng cao",         mota:"Kỹ thuật viết bài ngắn gọn, mạch lạc và dễ đọc",                                             link:"https://docs.google.com/presentation/d/1knDRIbXK37LmRRsROefOco2Vq3_PzjYFuBCWqi1eK-0/edit",                     doituong:"CTV"},
+    {stt:19, ten:"Cách tối ưu Top 0 (đoạn trích nổi bật)",              nhom:"Viết bài nâng cao",         mota:"Kỹ thuật tối ưu Featured Snippet trong kết quả tìm kiếm",                                     link:"https://docs.google.com/spreadsheets/d/1YWeZgzloFVl27TtXuv4QD9xyWxnNAWXt8foA-spRCSM/edit",                       doituong:"CTV"},
+    {stt:20, ten:"Content ngành hàng cao cấp",                           nhom:"Viết bài nâng cao",         mota:"Cách viết content cho ngành hàng cao cấp và luxury",                                          link:"https://www.canva.com/design/DAGI4FLDt24/O39Sshe4XTAAvOMvyKkj4Q/edit",                                           doituong:"CTV"},
+    {stt:21, ten:"Cách viết CTA theo giai đoạn mua hàng",               nhom:"Viết bài nâng cao",         mota:"Kỹ thuật viết CTA phù hợp từng giai đoạn trong phễu mua hàng",                                link:"https://docs.google.com/document/d/1L5NL3zZKmFuu_BV07NvT0QHpl-1cqj-hipdPJWbvfLo/edit",                          doituong:"CTV"},
+    {stt:22, ten:"Tối ưu EEAT trong bài viết SEO",                       nhom:"Viết bài nâng cao",         mota:"Hướng dẫn tối ưu Expertise, Authoritativeness, Trustworthiness",                              link:"https://seongon.com/blog/seo/cach-toi-uu-eeat.html",                                                               doituong:"CTV"},
+    {stt:23, ten:"Ứng dụng tâm lý học vào Content SEO",                  nhom:"Viết bài nâng cao",         mota:"Cách áp dụng các nguyên tắc tâm lý học vào viết nội dung",                                    link:"https://www.canva.com/design/DAFeRzjKHK8/AaI70tlLcteBVB6ZMXxlFg/edit",                                           doituong:"CTV"},
+    {stt:24, ten:"Quy trình tối ưu bài viết sau đăng",                   nhom:"Viết bài nâng cao",         mota:"Quy trình follow up và cải thiện bài viết sau khi đăng",                                      link:"https://www.canva.com/design/DAFVNfcOU_M/04ivOvZoo8B930tCAkQKKw/edit",                                           doituong:"BTV"},
+    {stt:25, ten:"Infographic trong Content SEO",                        nhom:"Thiết kế ảnh",              mota:"Cách tạo và sử dụng infographic để tăng giá trị bài viết",                                    link:"https://www.canva.com/design/DAF27mg_Nng/6zqUx5Opppxl6DhWEZ9-aQ/edit",                                           doituong:"CTV"},
+    {stt:26, ten:"Phân biệt các loại từ khoá",                           nhom:"Dàn ý cơ bản",             mota:"Hướng dẫn phân biệt head term, long-tail, navigational, transactional...",                     link:"https://docs.google.com/document/d/1ZRzl9-vKd4wJP0f9YSkHjWcOAFyD5l7anIHBDqxGKns/edit",                          doituong:"CTV"},
+    {stt:27, ten:"Quy trình lên dàn ý",                                  nhom:"Dàn ý cơ bản",             mota:"Quy trình chi tiết để nghiên cứu và lên dàn ý bài viết",                                      link:"https://docs.google.com/document/d/1tu9NH5JZnmn2Cxs4H3Nv6pgqTKJaqDyTxqd3_FicPuU/edit",                          doituong:"CTV"},
+    {stt:28, ten:"Checklist Dàn ý tại SEONGON",                          nhom:"Dàn ý cơ bản",             mota:"Checklist kiểm tra dàn ý theo tiêu chuẩn chất lượng SEONGON",                                 link:"https://docs.google.com/spreadsheets/d/1sdaH-KF75HAA2Zmq3-Wt_jHTM6273nqTFwLs7YuPq4Q/edit",                       doituong:"CTV"},
+    {stt:29, ten:"Cách đặt tiêu đề",                                     nhom:"Dàn ý cơ bản",             mota:"Hướng dẫn viết tiêu đề hấp dẫn, chuẩn SEO",                                                  link:"https://docs.google.com/presentation/d/1D0Ofka4kkEKb0EH1iLPE7QoY9tVRCfKCTUvgf6JJSL0/edit",                     doituong:"CTV"},
+    {stt:30, ten:"Các Concept triển khai dàn ý SEO",                     nhom:"Dàn ý cơ bản",             mota:"Các mô hình và khái niệm cốt lõi trong triển khai dàn ý SEO",                                 link:"https://docs.google.com/presentation/d/1FeC1AIgykdRYTPKiF0DJrYofn1hASCfw/edit",                                  doituong:"CTV"},
+    {stt:31, ten:"Cách xác định Insight",                                nhom:"Dàn ý nâng cao",           mota:"Kỹ thuật khai thác insight độc đáo cho bài viết nổi bật",                                     link:"https://docs.google.com/document/d/1UsdlrwIsHfjwGKWdx_ksqbQqCVnTSi7RJDDlX7HD3TU/edit",                          doituong:"CTV"},
+    {stt:32, ten:"Cách tạo Content Unique",                              nhom:"Dàn ý nâng cao",           mota:"Phương pháp tạo nội dung độc đáo, khác biệt với đối thủ",                                     link:"https://drive.google.com/drive/folders/1-29utlcbJnsuvOZ_0wkO4TSK2c6exuWM",                                        doituong:"CTV"},
+    {stt:33, ten:"Lên dàn ý bằng AI",                                    nhom:"AI",                        mota:"Hướng dẫn sử dụng AI để lên dàn ý nhanh và hiệu quả",                                        link:"https://docs.google.com/spreadsheets/d/1XLGfDhBXvIpSYX9KWnWoFBdlLtKX_cEB9mTuCU11xzY/edit",                       doituong:"CTV"},
+    {stt:34, ten:"Mẹo xử lý từ khoá đặc biệt",                          nhom:"Dàn ý nâng cao",           mota:"Chiến lược xử lý các từ khóa khó: đa nghĩa, thương mại, địa phương...",                       link:"https://docs.google.com/document/d/1JLaRs6V-mD-T2TnD33-WXUp4yk9vNpym-aZ3paS7zFc/edit",                          doituong:"CTV"},
+    {stt:35, ten:"Công cụ check đạo văn",                                nhom:"Duyệt bài / Duyệt dàn ý",  mota:"Hướng dẫn sử dụng các công cụ phát hiện và xử lý đạo văn",                                    link:"https://docs.google.com/document/d/19W0aNd-5hAbqBPE1vpO1m2sY7NVtF1432xUaxzrR2T0/edit",                          doituong:"BTV"},
+    {stt:36, ten:"Các bước Duyệt Bài viết tại SEONGON",                 nhom:"Duyệt bài / Duyệt dàn ý",  mota:"Quy trình chi tiết duyệt bài viết theo tiêu chuẩn SEONGON",                                   link:"https://docs.google.com/document/d/1HWlz9unzsM3HwTiQEDZxSXIxbV0BsoRkp-kkMfcqhqg/edit",                          doituong:"BTV"},
+    {stt:37, ten:"Checklist Duyệt bài tại SEONGON",                     nhom:"Duyệt bài / Duyệt dàn ý",  mota:"Checklist đầy đủ để kiểm tra chất lượng bài viết trước khi đăng",                              link:"https://docs.google.com/spreadsheets/d/1OveXMa3ckI1ZTa-RrF4O91EZgoMK0V-SsZ62PQGRyl0/edit",                       doituong:"BTV"},
+    {stt:38, ten:"Các bước Duyệt Dàn ý tại SEONGON",                   nhom:"Duyệt bài / Duyệt dàn ý",  mota:"Quy trình duyệt dàn ý chi tiết và tiêu chí đánh giá",                                         link:"https://docs.google.com/document/d/1JLaRs6V-mD-T2TnD33-WXUp4yk9vNpym-aZ3paS7zFc/edit",                          doituong:"BTV"},
+    {stt:39, ten:"Các bước nghiên cứu dự án",                           nhom:"Nghiên cứu dự án",          mota:"Hướng dẫn chi tiết các bước nghiên cứu dự án mới",                                            link:"https://docs.google.com/document/d/1NIjlQX0gHED8PKwBWtJD6J-KW0m0TaX4efYU2pv5XvY/edit",                          doituong:"BTV"},
+    {stt:40, ten:"File mẫu NCDA",                                        nhom:"Nghiên cứu dự án",          mota:"Bộ template nghiên cứu dự án và khách hàng đầy đủ",                                           link:"https://docs.google.com/spreadsheets/d/1hYrDEyTYi1i7vDj_QO_aeMpQEgINMWiXhw25StDmjQ8/edit",                       doituong:"BTV"},
+    {stt:41, ten:"NCDA nhỏ (ít/không có USP)",                          nhom:"Nghiên cứu dự án",          mota:"Cách xử lý NCDA cho dự án nhỏ hoặc khách hàng ít điểm khác biệt",                             link:"https://drive.google.com/drive/folders/1DlrEmi1y3Mn3_l8pII0xiXOzY9PdtDAL",                                        doituong:"BTV"},
+    {stt:42, ten:"Nghiên cứu thương hiệu chuyên sâu",                   nhom:"Nghiên cứu dự án",          mota:"Phương pháp nghiên cứu và phân tích thương hiệu toàn diện",                                    link:"https://www.canva.com/design/DAFVCWLHCas/DJZ59spV8czdCQaosSGHww/edit",                                           doituong:"BTV"},
+    {stt:43, ten:"Làm slide training Khách",                            nhom:"Nghiên cứu dự án",          mota:"Hướng dẫn tạo slide training cho khách hàng mới",                                             link:"https://www.canva.com/design/DAFdCi6wAUQ/5AUCY-UtdKn-CJuF76tX-A/edit",                                           doituong:"BTV"},
+    {stt:44, ten:"Quy trình làm việc với CTV",                          nhom:"Tuyển dụng CTV",            mota:"Hướng dẫn quy trình quản lý và làm việc hiệu quả với CTV",                                    link:"https://docs.google.com/document/d/1F8YqQRFByEAHQDhutari7lpRqO1KnCNdj8aFaasyUfo/edit",                          doituong:"BTV"},
+    {stt:45, ten:"Quy trình tuyển dụng CTV",                            nhom:"Tuyển dụng CTV",            mota:"Quy trình chi tiết tuyển chọn và onboard cộng tác viên",                                       link:"https://docs.google.com/document/d/1rUkhGV88K1ar1MoKkfXWjMBA0A-VaHy8_xq8WQGj63o/edit",                          doituong:"BTV"},
+    {stt:46, ten:"Kinh nghiệm làm việc với CTV",                        nhom:"Training CTV",              mota:"Chia sẻ kinh nghiệm thực tế trong quản lý và làm việc với CTV",                               link:"https://docs.google.com/document/d/1rUkhGV88K1ar1MoKkfXWjMBA0A-VaHy8_xq8WQGj63o/edit",                          doituong:"BTV"},
+    {stt:47, ten:"Training CTV viết bài đúng Checklist",                nhom:"Training CTV",              mota:"Hướng dẫn training CTV viết bài theo đúng checklist tiêu chuẩn",                              link:"https://docs.google.com/document/d/1wPFsFZ9u9ziGsALfGh83lG2boQvVkxfhj4peDZSIYkY/edit",                          doituong:"BTV"},
+    {stt:48, ten:"Kho Tài liệu training CTV",                           nhom:"Training CTV",              mota:"Tập hợp đầy đủ các tài liệu dùng để đào tạo CTV",                                            link:"https://drive.google.com/file/d/1JoudZ6NfzmNjmFDxH0W3kJujKvw7MOhC/view",                                         doituong:"BTV"},
+    {stt:49, ten:"Triển khai mô hình CTV lên dàn ý",                   nhom:"Training CTV",              mota:"Kinh nghiệm và quy trình để CTV viết dàn ý đạt chuẩn",                                        link:"https://docs.google.com/document/d/1rUkhGV88K1ar1MoKkfXWjMBA0A-VaHy8_xq8WQGj63o/edit",                          doituong:"BTV"},
+    {stt:50, ten:"Phân loại và đào tạo CTV theo nhóm",                 nhom:"Training CTV",              mota:"Phương pháp phân loại năng lực và đào tạo CTV theo từng nhóm",                                link:"https://docs.google.com/document/d/1Q5rGuVPLoRpTTMHKp2BejLvGOG7Th0QOaaVQTEHqQNI/edit",                          doituong:"BTV"},
+    {stt:51, ten:"Training CTV dùng AI lên dàn ý / viết bài",         nhom:"Training CTV",              mota:"Hướng dẫn training CTV sử dụng AI vào quy trình tạo nội dung",                               link:"",                                                                                                                 doituong:"BTV"},
+    {stt:52, ten:"Tổng quan luồng vận hành dự án",                      nhom:"Quản lý dự án",             mota:"Tổng quan quy trình và luồng công việc vận hành dự án",                                        link:"https://docs.google.com/spreadsheets/d/1-ElcXAnLhGaXA7Q3ZGHhkie2ndQzD07F5LN5eSOIpMI/edit",                       doituong:"BTV"},
+    {stt:53, ten:"Cách lên Timeline Content cho dự án",                 nhom:"Quản lý dự án",             mota:"Hướng dẫn lên kế hoạch và lịch trình content chi tiết",                                       link:"https://docs.google.com/document/d/1B56IIdtVqj6znxOpmBIB4vElHUkNWUQfdjgnxAGd5Po/edit",                          doituong:"BTV"},
+    {stt:54, ten:"Hạng mục công việc khi khởi động dự án",             nhom:"Quản lý dự án",             mota:"Danh sách công việc cần làm khi bắt đầu triển khai dự án mới",                                link:"https://docs.google.com/spreadsheets/d/1-ElcXAnLhGaXA7Q3ZGHhkie2ndQzD07F5LN5eSOIpMI/edit",                       doituong:"BTV"},
+    {stt:55, ten:"Xây dựng Content Plan cho dự án",                     nhom:"Quản lý dự án",             mota:"Quy trình xây dựng content plan toàn diện cho dự án SEO",                                     link:"https://docs.google.com/spreadsheets/d/1UBU-v4ajZe0WaAkL6206FDJSmwmOvA4DDap27u5LFYI/edit",                       doituong:"BTV"},
+    {stt:56, ten:"Xử lý comment KTS và khách khó tính",                nhom:"Quản lý dự án",             mota:"Kinh nghiệm xử lý comment từ KTS và khách hàng có yêu cầu cao",                               link:"https://docs.google.com/document/d/1JLaRs6V-mD-T2TnD33-WXUp4yk9vNpym-aZ3paS7zFc/edit",                          doituong:"BTV"},
+    {stt:57, ten:"Cách sắp xếp công việc",                              nhom:"Quản lý dự án",             mota:"Kỹ năng sắp xếp, ưu tiên công việc để tối ưu hiệu suất",                                     link:"https://docs.google.com/document/d/1rjxopwFFcrf52NjOs-T6dpVQeXAFpZA5sEUCBsK8OgM/edit",                          doituong:"BTV"},
+    {stt:58, ten:"Cách xử lý khi khối lượng công việc tăng",           nhom:"Quản lý dự án",             mota:"Chiến lược và giải pháp khi KLCV tăng đột biến",                                              link:"https://docs.google.com/document/d/1JLaRs6V-mD-T2TnD33-WXUp4yk9vNpym-aZ3paS7zFc/edit",                          doituong:"BTV"},
+    {stt:59, ten:"Giá nhuận bút",                                        nhom:"Làm thanh toán nhuận",      mota:"Bảng giá nhuận bút và quy định tính tiền theo tiêu chuẩn",                                    link:"https://docs.google.com/spreadsheets/d/1gcwIhCn7kGQiPYWPtRk7-JTAyIgFEJOK-HJfOWrH7D8/edit",                       doituong:"BTV"},
+    {stt:60, ten:"Quy trình làm nhuận mới trên Lark",                  nhom:"Làm thanh toán nhuận",      mota:"Hướng dẫn toàn bộ quy trình tính và duyệt nhuận trên Lark",                                   link:"https://www.canva.com/design/DAGkBOXQA6c/dOqKWGAxDwzgOmBlh3ifOQ/edit",                                           doituong:"BTV"},
+    {stt:61, ten:"Hướng dẫn in nhuận trên Lark",                       nhom:"Làm thanh toán nhuận",      mota:"Cách xuất và in báo cáo thanh toán nhuận từ hệ thống Lark",                                   link:"https://docs.google.com/spreadsheets/d/1SN61tPxYyBSyD9Nsg_rMVDYeaiAr2-0FNvNpbNO70G4/edit",                       doituong:"BTV"},
+    {stt:62, ten:"Lộ trình phát triển cá nhân",                        nhom:"Tự học/Phát triển bản thân", mota:"Xây dựng và thực hiện lộ trình phát triển theo yêu cầu công việc",                             link:"https://docs.google.com/spreadsheets/d/1V_dwoRlajx5UQKeBPD_7c6xf86B9LlCRXb_s3gz4VjU/edit",                       doituong:"Cả hai"},
+    {stt:63, ten:"Thứ tự triển khai từ khoá trong dự án",              nhom:"Quản lý dự án",             mota:"Hướng dẫn ưu tiên và phân bổ từ khóa theo giai đoạn dự án",                                   link:"https://docs.google.com/spreadsheets/d/1V28iB94Vj8v0K9Zw3KSyTT0Ws3TmMjoGKTl8uaLDzUs/edit",                       doituong:"BTV"},
+    {stt:64, ten:"Kiến thức về EEAT",                                    nhom:"SEO cơ bản",                mota:"Hiểu sâu về E-E-A-T và cách áp dụng vào chiến lược SEO",                                      link:"https://docs.google.com/spreadsheets/d/1PyC6I3uj49eRKnzOdHk-xCstD1-YOhZbRiyxJDWlsFI/edit",                       doituong:"Cả hai"},
+    {stt:65, ten:"Tổng quan SEO & Phương pháp SEO tại SEONGON",        nhom:"SEO cơ bản",                mota:"Kiến thức nền tảng SEO và phương pháp tiếp cận của SEONGON",                                   link:"https://seongon.com/blog/seo/seo-la-gi.html",                                                                      doituong:"Cả hai"},
+    {stt:66, ten:"Cách sử dụng các Google Tools",                       nhom:"SEO cơ bản",                mota:"Hướng dẫn GSC, GA4, Google Trends và các công cụ Google cho SEO",                             link:"https://docs.google.com/document/d/1dbye-uv9hPZ5mXdzn30MKx7-tPqkF8beHUSTTZFkkXk/edit",                          doituong:"Cả hai"},
+    {stt:67, ten:"Hướng dẫn check chia từ khoá của KT",                nhom:"SEO cơ bản",                mota:"Cách kiểm tra và xác nhận chia từ khóa từ kỹ thuật SEO",                                      link:"https://docs.google.com/spreadsheets/d/1-ElcXAnLhGaXA7Q3ZGHhkie2ndQzD07F5LN5eSOIpMI/edit",                       doituong:"BTV"},
+    {stt:68, ten:"Checklist technical cơ bản của KT",                  nhom:"SEO cơ bản",                mota:"Những điểm technical SEO cần nắm khi đăng bài",                                               link:"",                                                                                                                 doituong:"Cả hai"},
+    {stt:69, ten:"Kiến thức về Offpage SEO",                            nhom:"SEO cơ bản",                mota:"Tổng quan về chiến lược Offpage và link building",                                             link:"https://docs.google.com/presentation/d/1M0ImfDn48ffKaOzbjw57lvFYokRS5kY47SVmyex04eM/edit",                     doituong:"Cả hai"},
+    {stt:70, ten:"Mô hình Internal link",                                nhom:"SEO cơ bản",                mota:"Cấu trúc và chiến lược xây dựng liên kết nội bộ hiệu quả",                                    link:"https://docs.google.com/presentation/d/193pzAVfQzt2CKeEd_VlvR4wcFDsoh7e1py_Fizn4MVU/edit",                     doituong:"Cả hai"},
+    {stt:71, ten:"Hướng dẫn follow check Onpage",                       nhom:"SEO nâng cao",              mota:"Quy trình kiểm tra và theo dõi onpage theo tiêu chuẩn",                                       link:"https://docs.google.com/spreadsheets/d/1-ElcXAnLhGaXA7Q3ZGHhkie2ndQzD07F5LN5eSOIpMI/edit",                       doituong:"BTV"},
+    {stt:72, ten:"Đo lường trải nghiệm người dùng trên trang",         nhom:"SEO nâng cao",              mota:"Cách đánh giá UX: time on site, CTA hiệu quả, internal link",                                 link:"https://www.canva.com/design/DAF_KF8DVfA/jtD6MqhJc2vBUHkj_G2bog/edit",                                           doituong:"BTV"},
+    {stt:73, ten:"Đánh giá Plan SEO và Plan Offpage của KT",           nhom:"Đánh giá Plan",             mota:"Kỹ năng review và đánh giá chất lượng plan từ kỹ thuật SEO",                                  link:"https://docs.google.com/spreadsheets/d/1-ElcXAnLhGaXA7Q3ZGHhkie2ndQzD07F5LN5eSOIpMI/edit",                       doituong:"BTV"},
+    {stt:74, ten:"Hướng dẫn follow tiến độ dự án",                     nhom:"Quản lý dự án",             mota:"Cách theo dõi, cập nhật và báo cáo tiến độ dự án đúng hạn",                                   link:"https://docs.google.com/spreadsheets/d/1-ElcXAnLhGaXA7Q3ZGHhkie2ndQzD07F5LN5eSOIpMI/edit",                       doituong:"BTV"},
+    {stt:75, ten:"Quy trình review dự án hàng tuần",                   nhom:"Quản lý dự án",             mota:"Quy trình và checklist tham gia review dự án định kỳ",                                         link:"https://docs.google.com/spreadsheets/d/1-ElcXAnLhGaXA7Q3ZGHhkie2ndQzD07F5LN5eSOIpMI/edit",                       doituong:"BTV"},
+    {stt:76, ten:"Quy trình Báo giá sản xuất",                         nhom:"Báo giá Sản xuất",          mota:"Hướng dẫn toàn bộ quy trình tính và trình bày báo giá sản xuất",                              link:"https://docs.google.com/spreadsheets/d/1-ElcXAnLhGaXA7Q3ZGHhkie2ndQzD07F5LN5eSOIpMI/edit",                       doituong:"BTV"},
+    {stt:77, ten:"Quy trình làm Content demo",                         nhom:"Báo giá Sản xuất",          mota:"Lưu ý và quy trình tạo content demo trong quá trình báo giá",                                 link:"https://docs.google.com/spreadsheets/d/1-ElcXAnLhGaXA7Q3ZGHhkie2ndQzD07F5LN5eSOIpMI/edit",                       doituong:"BTV"},
+    {stt:78, ten:"Quy trình làm Proposal phần Content",                nhom:"Báo giá Sản xuất",          mota:"Hướng dẫn tạo proposal content chất lượng cho khách hàng",                                    link:"https://docs.google.com/spreadsheets/d/1-ElcXAnLhGaXA7Q3ZGHhkie2ndQzD07F5LN5eSOIpMI/edit",                       doituong:"BTV"},
+];
+
+// ─── GROUP COLORS ─────────────────────────────────────────────────────────────
+const GROUP_COLORS = {
+    "Content SEO cơ bản":          { bg: "#dbeafe", text: "#1e40af" },
+    "Viết bài cơ bản":             { bg: "#d1fae5", text: "#065f46" },
+    "Viết bài nâng cao":           { bg: "#ede9fe", text: "#5b21b6" },
+    "Dàn ý cơ bản":                { bg: "#ffedd5", text: "#c2410c" },
+    "Dàn ý nâng cao":              { bg: "#fce7f3", text: "#9d174d" },
+    "Thiết kế ảnh":                { bg: "#fdf4ff", text: "#86198f" },
+    "AI":                          { bg: "#ccfbf1", text: "#0f766e" },
+    "Duyệt bài / Duyệt dàn ý":    { bg: "#e0e7ff", text: "#3730a3" },
+    "Nghiên cứu dự án":            { bg: "#f0fdf4", text: "#15803d" },
+    "Tuyển dụng CTV":              { bg: "#fffbeb", text: "#92400e" },
+    "Training CTV":                { bg: "#fef3c7", text: "#78350f" },
+    "Quản lý dự án":               { bg: "#eff6ff", text: "#1e3a8a" },
+    "Làm thanh toán nhuận":        { bg: "#ecfdf5", text: "#14532d" },
+    "Tự học/Phát triển bản thân":  { bg: "#fefce8", text: "#713f12" },
+    "SEO cơ bản":                  { bg: "#ecfeff", text: "#155e75" },
+    "SEO nâng cao":                { bg: "#f0f9ff", text: "#0c4a6e" },
+    "Đánh giá Plan":               { bg: "#fff1f2", text: "#9f1239" },
+    "Báo giá Sản xuất":            { bg: "#fff7ed", text: "#7c2d12" },
+};
+
+// ─── STATE ────────────────────────────────────────────────────────────────────
+let currentRole = localStorage.getItem("userRole") || null;
+let completed   = JSON.parse(localStorage.getItem("completedDocs") || "{}");
+let activeFilter = new Set();
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("searchInput").addEventListener("input", renderAll);
+    fixFilterBarTop();
+    window.addEventListener("resize", fixFilterBarTop);
+
+    if (!currentRole) {
+        document.getElementById("roleModal").style.display = "flex";
+    } else {
+        document.getElementById("roleModal").style.display = "none";
+        renderAll();
+    }
+});
+
+function fixFilterBarTop() {
+    const h = document.getElementById("mainHeader").offsetHeight;
+    document.getElementById("filterBar").style.top = h + "px";
+}
+
+// ─── ROLE ─────────────────────────────────────────────────────────────────────
+function selectRole(role) {
+    currentRole = role;
+    localStorage.setItem("userRole", role);
+    document.getElementById("roleModal").style.display = "none";
+    renderAll();
+}
+
+function changeRole() {
+    document.getElementById("roleModal").style.display = "flex";
+}
+
+// ─── FILTER ───────────────────────────────────────────────────────────────────
+function getVisible() {
+    const q = document.getElementById("searchInput").value.toLowerCase().trim();
+    return documentsData.filter(d => {
+        const roleOK   = d.doituong === "Cả hai" || d.doituong === currentRole;
+        const groupOK  = activeFilter.size === 0 || activeFilter.has(d.nhom);
+        const searchOK = !q || d.ten.toLowerCase().includes(q) || d.mota.toLowerCase().includes(q);
+        return roleOK && groupOK && searchOK;
+    });
+}
+
+// ─── RENDER ALL ───────────────────────────────────────────────────────────────
+function renderAll() {
+    renderHeader();
+    renderPills();
+    renderDocuments();
+}
+
+// ─── HEADER ───────────────────────────────────────────────────────────────────
+function renderHeader() {
+    const roleDocs = documentsData.filter(d =>
+        d.doituong === "Cả hai" || d.doituong === currentRole
+    );
+    const total     = roleDocs.length;
+    const done      = roleDocs.filter(d => completed[d.stt]).length;
+    const pct       = total ? Math.round(done / total * 100) : 0;
+
+    document.getElementById("roleTag").textContent      = currentRole;
+    document.getElementById("progressText").textContent = `Đã hoàn thành ${done}/${total} tài liệu (${pct}%)`;
+    document.getElementById("headerProgressFill").style.width = pct + "%";
+    fixFilterBarTop();
+}
+
+// ─── PILLS ────────────────────────────────────────────────────────────────────
+function renderPills() {
+    const groups = [...new Set(documentsData.map(d => d.nhom))].sort();
+    const wrap   = document.getElementById("pillsContainer");
+    wrap.innerHTML = "";
+
+    // "Tất cả" pill
+    const allPill = document.createElement("button");
+    allPill.className = "pill all" + (activeFilter.size === 0 ? " active" : "");
+    allPill.textContent = "Tất cả";
+    allPill.onclick = () => { activeFilter.clear(); renderAll(); };
+    wrap.appendChild(allPill);
+
+    groups.forEach(g => {
+        const p    = document.createElement("button");
+        p.className = "pill" + (activeFilter.has(g) ? " active" : "");
+        p.textContent = g;
+        p.onclick = () => {
+            if (activeFilter.has(g)) activeFilter.delete(g);
+            else activeFilter.add(g);
+            renderAll();
+        };
+        wrap.appendChild(p);
+    });
+}
+
+// ─── DOCUMENTS ────────────────────────────────────────────────────────────────
+function renderDocuments() {
+    const visible = getVisible();
+    const el      = document.getElementById("mainContent");
+
+    if (visible.length === 0) {
+        el.innerHTML = `
+            <div class="empty-state">
+                <div class="empty-state-icon">🔍</div>
+                <div class="empty-state-title">Không tìm thấy tài liệu</div>
+                <p>Thử thay đổi bộ lọc hoặc từ khóa tìm kiếm.</p>
+            </div>`;
+        return;
+    }
+
+    // Group preserving original data order
+    const order  = [];
+    const groups = {};
+    visible.forEach(d => {
+        if (!groups[d.nhom]) { groups[d.nhom] = []; order.push(d.nhom); }
+        groups[d.nhom].push(d);
+    });
+
+    el.innerHTML = order.map(g => {
+        const docs    = groups[g];
+        const doneCnt = docs.filter(d => completed[d.stt]).length;
+        const pct     = docs.length ? Math.round(doneCnt / docs.length * 100) : 0;
+        const doneLabel = doneCnt === docs.length && docs.length > 0
+            ? `<span class="progress-done">✓ Hoàn thành!</span>`
+            : `${doneCnt}/${docs.length} hoàn thành`;
+
+        return `
+        <div class="group">
+            <div class="group-header">
+                <div class="group-title">
+                    ${g}
+                    <span class="group-count">${docs.length} tài liệu</span>
+                </div>
+                <div class="group-progress-row">
+                    ${doneLabel}
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width:${pct}%"></div>
+                    </div>
+                    <span>${pct}%</span>
+                </div>
+            </div>
+            <div class="cards-grid">
+                ${docs.map(renderCard).join("")}
+            </div>
+        </div>`;
+    }).join("");
+}
+
+// ─── CARD ─────────────────────────────────────────────────────────────────────
+function renderCard(d) {
+    const isDone    = !!completed[d.stt];
+    const hasLink   = d.link && d.link !== "";
+    const gc        = GROUP_COLORS[d.nhom] || { bg: "#f3f4f6", text: "#374151" };
+    const badgeCls  = d.doituong === "BTV"   ? "btv"
+                    : d.doituong === "CTV"   ? "ctv"
+                    : "both";
+    const targetLabel = d.doituong === "Cả hai" ? "BTV & CTV" : d.doituong;
+
+    return `
+    <div class="card ${isDone ? "completed" : ""}">
+        <div class="card-check-badge">✓</div>
+        <div class="card-title">${d.ten}</div>
+        <div class="card-description">${d.mota}</div>
+        <div class="card-badges">
+            <span class="badge" style="background:${gc.bg};color:${gc.text}">${d.nhom}</span>
+            <span class="badge badge-target ${badgeCls}">${targetLabel}</span>
+        </div>
+        <div class="card-actions">
+            ${hasLink
+                ? `<a href="${d.link}" target="_blank" rel="noopener" class="btn btn-view">Xem tài liệu →</a>`
+                : `<span class="btn btn-view disabled">Chưa có tài liệu</span>`
+            }
+            <button class="btn btn-done ${isDone ? "active" : ""}" onclick="toggleDone(${d.stt})">
+                ${isDone ? "✓ Xong" : "Đã học"}
+            </button>
+        </div>
+    </div>`;
+}
+
+// ─── TOGGLE ───────────────────────────────────────────────────────────────────
+function toggleDone(stt) {
+    if (completed[stt]) delete completed[stt];
+    else completed[stt] = true;
+    localStorage.setItem("completedDocs", JSON.stringify(completed));
+    renderAll();
+}
+
+// ─── RESET ────────────────────────────────────────────────────────────────────
+function resetProgress() {
+    if (confirm("Bạn chắc chắn muốn xóa toàn bộ tiến độ học?\nHành động này không thể hoàn tác.")) {
+        completed = {};
+        localStorage.setItem("completedDocs", JSON.stringify(completed));
+        renderAll();
+    }
+}
+</script>
+</body>
+</html>
